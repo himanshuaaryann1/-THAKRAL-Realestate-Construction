@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B3A6B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0d2447;
+}
+
+/* Blueprint animation */
+@keyframes drawBlueprint {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.blueprint-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawBlueprint 2s ease forwards;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    125deg,
+    rgba(8, 20, 48, 0.92) 0%,
+    rgba(8, 20, 48, 0.70) 45%,
+    rgba(8, 20, 48, 0.35) 100%
+  );
+}
+
+/* Service card image zoom */
+.service-card:hover .service-card-img {
+  transform: scale(1.05);
+}
+
+/* Testimonial left border */
+.testimonial-card {
+  border-left: 4px solid #1B3A6B;
+}
+
+/* FAQ item */
+.faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Map styling */
+.map-container {
+  filter: grayscale(20%) contrast(1.05);
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Smooth max-height transition for accordion */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Font utilities */
+.font-heading {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Transition duration utilities */
+.duration-400 {
+  transition-duration: 400ms;
+}
+
+.duration-600 {
+  transition-duration: 600ms;
+}
+
+.duration-800 {
+  transition-duration: 800ms;
+}
+
+.duration-1000 {
+  transition-duration: 1000ms;
+}
+
+.duration-1500 {
+  transition-duration: 1500ms;
+}
+
+/* Scale utility */
+.scale-98 {
+  transform: scale(0.98);
+}
+
+/* Section line accent */
+.section-accent {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #E07B39;
+}
+
+/* Print safety */
+@media print {
+  .fixed { display: none !important; }
+}
